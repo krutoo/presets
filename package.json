@@ -17,6 +17,10 @@
       "onFail": "error"
     }
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/krutoo/presets.git"
+  },
   "scripts": {
     "check": "tsc -p . --noEmit",
     "fmt": "prettier . --write",
