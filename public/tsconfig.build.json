@@ -19,7 +19,15 @@
     "${configDir}/dist",
 
     // IMPORTANT: brackets not supported, so add each test pattern manually
-    "./src/**/*.test.",
-    "./src/**/*.spec."
+    "${configDir}/**/*.test.ts",
+    "${configDir}/**/*.test.tsx",
+    "${configDir}/**/*.spec.ts",
+    "${configDir}/**/*.spec.tsx",
+
+    // exclude whole test directories, not just files with .test/.spec in name
+    "${configDir}/**/__test__",
+    "${configDir}/**/__test__/**",
+    "${configDir}/**/__spec__",
+    "${configDir}/**/__spec__/**"
   ]
 }
