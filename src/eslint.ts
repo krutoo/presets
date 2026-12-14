@@ -1,11 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import pluginReact from '@eslint-react/eslint-plugin';
 import { includeIgnoreFile } from '@eslint/compat';
 import pluginJs from '@eslint/js';
 import confusingBrowserGlobals from 'confusing-browser-globals';
 import pluginJSDoc from 'eslint-plugin-jsdoc';
-import pluginReact from 'eslint-plugin-react';
-import pluginReactHooks from 'eslint-plugin-react-hooks';
 import { type Config, defineConfig } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -63,37 +62,31 @@ const configs: Array<Config | Config[] | null> = [
   },
 
   // React
-  pluginReact.configs.flat.recommended!,
-  pluginReact.configs.flat['jsx-runtime']!,
+  pluginReact.configs['recommended-typescript'],
   {
-    settings: {
-      react: {
-        version: 'detect',
-      },
-    },
     rules: {
-      'react/prop-types': 'off',
-      'react/jsx-curly-brace-presence': 'warn',
+      '@eslint-react/dom-no-dangerously-set-innerhtml': 'off',
+      '@eslint-react/web-api-no-leaked-timeout': 'off',
     },
   },
 
   // React hooks
-  pluginReactHooks.configs.flat['recommended-latest'],
   {
     rules: {
-      'react-hooks/rules-of-hooks': 'error',
-      'react-hooks/exhaustive-deps': [
+      '@eslint-react/rules-of-hooks': 'error',
+      '@eslint-react/exhaustive-deps': [
         'warn',
         {
           additionalHooks: '(useIsomorphicLayoutEffect)',
         },
       ],
+      '@eslint-react/no-use-context': 'off',
 
       // next rules are disabled because it downgrades DX of creating components
-      'react-hooks/immutability': 'off',
-      'react-hooks/refs': 'off',
-      'react-hooks/set-state-in-effect': 'off',
-      'react-hooks/use-memo': 'off',
+      '@eslint-react/immutability': 'off',
+      '@eslint-react/refs': 'off',
+      '@eslint-react/set-state-in-effect': 'off',
+      '@eslint-react/use-memo': 'off',
     },
   },
 
